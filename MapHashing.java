@@ -70,7 +70,80 @@ public class MapHashing{
         return 0;
     }
 
-    
+    static int secHighFreq(int[] arr){
+
+        boolean hasHigh = false;
+        boolean hasSecHigh = false;
+         int highFreq = 0;
+         int secHighFreq = 0;
+         int highEle = 0;
+         int secHighEle = 0;
+        
+        if(arr.length == 0) return -1;
+
+        HashMap<Integer , Integer> freq = new HashMap<>();
+
+         
+
+        for(int value : arr){
+            
+            if(!freq.containsKey(value)){
+                freq.put(value, 1);
+            } else {
+                freq.put(value, freq.get(value) + 1);
+            }
+
+           
+           
+
+            for( Map.Entry<Integer, Integer> entry : freq.entrySet()){
+
+                int currentEle = entry.getKey();
+                int currentFreq = entry.getValue();
+
+                if(!hasHigh){
+                    highFreq = currentFreq;
+                    highEle =currentEle;
+                    hasHigh = true;
+                }
+
+                else if(currentFreq > highFreq){
+                    secHighFreq = highFreq;
+                    secHighEle = highEle;
+
+                    hasSecHigh = true;
+
+                    highFreq = currentFreq;
+                    highEle = currentEle;
+                }
+
+                else if(currentFreq == highFreq ){
+
+                    if( currentEle < highEle){
+                        highEle = currentEle;
+                    }
+                }
+
+                else {
+
+                    if( !hasSecHigh || 
+                        currentFreq > secHighFreq ||
+                        (currentFreq == secHighFreq && currentEle < secHighEle)
+                    ){
+                        secHighFreq = currentFreq;
+                        secHighEle = currentEle;
+                        hasSecHigh = true;
+                    }
+                }
+            }
+        }
+
+        if (!hasSecHigh){
+             return -1;
+        }
+
+        return secHighEle;
+    }
 
     public static void main(String[] args ){
 
@@ -82,7 +155,8 @@ public class MapHashing{
             arr[i] = sc.nextInt();
         }
 
-        getFrequency(n, arr);
-        getMaxAndMinFreq(n, arr);
+        // getFrequency(n, arr);
+        // getMaxAndMinFreq(n, arr);
+        System.out.print(secHighFreq(arr));
     }
 }
