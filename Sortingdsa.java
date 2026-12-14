@@ -27,13 +27,35 @@ public class Sortingdsa {
     static int bubbleSort(int n, int arr[]) {
 
         for (int i = n - 1; i >= 0; i--) {
-
+            int didrun = 0;
             for (int j = 0; j <= i - 1; j++) {
                 if (arr[j] > arr[j + 1]) {
                     int temp = arr[j + 1];
                     arr[j + 1] = arr[j];
                     arr[j] = temp;
+                    didrun = 1;
                 }
+                
+                }
+                if(didrun == 0){
+                    break;
+            }
+            System.out.println("runs");
+        }
+        return 0;
+    }
+
+    static int insertionSort(int n, int arr[]){
+
+        for(int i = 0; i <= n-1 ; i++){
+            int j = i; 
+            while( j > 0 && arr[j-1] > arr[j]){
+                int temp = arr[j-1];
+                arr[j-1] = arr[j];
+                arr[j] = temp;
+                j--;
+
+                System.out.println("runs");
             }
         }
         return 0;
@@ -48,7 +70,12 @@ public class Sortingdsa {
             arr[i] = sc.nextInt();
         }
 
-        bubbleSort(n, arr);
+        // bubbleSort(n, arr);
+        // for (int i = 0; i < n; i++) {
+        //     System.out.print(arr[i] + " ");
+        // }
+
+        insertionSort(n, arr);
         for (int i = 0; i < n; i++) {
             System.out.print(arr[i] + " ");
         }
