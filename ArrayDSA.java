@@ -1,0 +1,97 @@
+
+public class ArrayDSA {
+
+    // static Scanner sc = new Scanner(System.in);
+
+    static int largestElement(int n, int arr[]){
+
+        int larg = arr[0];
+
+        for(int i = 1; i < n; i++){
+            if(arr[i] > larg){
+                larg = arr[i];
+            }
+        }
+        return larg;
+    }
+
+    static int secondLargestElements(int n , int arr[]){
+
+        int largest = arr[0];
+        int slargest = Integer.MIN_VALUE;
+
+        for(int i = 1; i< n; i++){
+            if(arr[i] > largest){
+                slargest = largest;
+                largest = arr[i];
+            }else if(arr[i] > slargest && arr[i] < largest){
+                slargest = arr[i];
+            }
+        }
+        return slargest;
+    }
+
+    static int secondsmallestElement(int n , int arr[]){
+
+        int smallest = arr[0];
+        int ssmallest = Integer.MAX_VALUE;
+        
+        for(int i = 1; i< n; i++){
+            if(arr[i] < smallest){
+                ssmallest = smallest;
+                smallest = arr[i];
+            }else if(arr[i] < ssmallest && arr[i] > smallest){
+                ssmallest = arr[i];
+
+            }
+        }
+        return ssmallest;
+    }
+     
+    static boolean isSorted(int n, int arr[]){
+
+        for(int i = 1; i< n; i++){
+            if(arr[i] >= arr[i-1]){
+               
+            } else{
+                return false;
+            }
+        }
+        return true;
+    }
+
+    static int removeDup(int n, int arr[]){
+        int i = 0;
+        for(int j = 1; j < n; j++){
+            if(arr[i] != arr[j]){
+                arr[i+1] = arr[j];
+                i++;
+            }
+        }
+        return i+1;
+    }
+
+    public static void main(String[] args){
+
+        int arr[] = new int[]{2,5,4,9,8,6,4};
+
+        int arr1[] = new int[]{1,2,2,2,3,4,4,5,7,8,9};
+
+        int n = arr.length;
+
+        int largest = largestElement(n, arr);
+        System.out.println("The largest element in the array is: " + largest);
+        
+        int secondLargest = secondLargestElements(n, arr);
+        System.out.println("The second largest element in the array is: " + secondLargest);
+
+        int secondSmallest = secondsmallestElement(n, arr);
+        System.out.println("The second smallest element in the array is: " +secondSmallest);
+
+        boolean sorted = isSorted(n, arr);
+        System.out.println("The array is sorted: " + sorted);
+
+        int newLength = removeDup(arr1.length, arr1);
+        System.out.println("The new length of the array after removing duplicates is: " + newLength);
+    }
+}
