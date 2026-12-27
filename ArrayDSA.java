@@ -71,27 +71,70 @@ public class ArrayDSA {
         return i+1;
     }
 
+    static void leftRotate(int n, int arr[]){
+
+        int temp = arr[0];
+
+        for(int i=1; i<n; i++){
+            arr[i-1] = arr[i];
+
+        }
+        arr[n-1] = temp;
+    }
+
+    static void leftRotateByD(int n, int d, int arr[]){
+
+        int temp[] = new int[d];
+
+        for(int i = 0; i< d; i++){
+            temp[i] = arr[i]; 
+        }
+
+        for(int i = d; i < n; i++){
+            arr[i-d] = arr[i];
+        }
+
+        for( int i = n-d; i< n; i++){
+            arr[i] = temp[i-(n-d)];
+        }
+
+    }
+
     public static void main(String[] args){
 
         int arr[] = new int[]{2,5,4,9,8,6,4};
 
         int arr1[] = new int[]{1,2,2,2,3,4,4,5,7,8,9};
 
-        int n = arr.length;
+        int arr2[] = new int[]{1,2,3,4,5,6,7,8,9};
 
-        int largest = largestElement(n, arr);
-        System.out.println("The largest element in the array is: " + largest);
+        int n = arr2.length;
+
+        // int largest = largestElement(n, arr);
+        // System.out.println("The largest element in the array is: " + largest);
         
-        int secondLargest = secondLargestElements(n, arr);
-        System.out.println("The second largest element in the array is: " + secondLargest);
+        // int secondLargest = secondLargestElements(n, arr);
+        // System.out.println("The second largest element in the array is: " + secondLargest);
 
-        int secondSmallest = secondsmallestElement(n, arr);
-        System.out.println("The second smallest element in the array is: " +secondSmallest);
+        // int secondSmallest = secondsmallestElement(n, arr);
+        // System.out.println("The second smallest element in the array is: " +secondSmallest);
 
-        boolean sorted = isSorted(n, arr);
-        System.out.println("The array is sorted: " + sorted);
+        // boolean sorted = isSorted(n, arr);
+        // System.out.println("The array is sorted: " + sorted);
 
-        int newLength = removeDup(arr1.length, arr1);
-        System.out.println("The new length of the array after removing duplicates is: " + newLength);
+        // int newLength = removeDup(arr1.length, arr1);
+        // System.out.println("The new length of the array after removing duplicates is: " + newLength);
+
+        // leftRotate(n, arr1);
+        // System.out.print("The array after left rotation is: ");
+        // for(int i = 0; i < n; i++){
+        //     System.out.print(arr1[i] + " ");
+
+        leftRotateByD(n, 5, arr2);
+        System.out.print("The array after left rotation by d is: ");
+        for(int i =0 ; i< n; i++){
+            System.out.print(arr2[i] + " ");
+
+        }
     }
 }
