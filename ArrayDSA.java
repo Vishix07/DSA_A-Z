@@ -100,6 +100,44 @@ public class ArrayDSA {
 
     }
 
+    static void reverse(int arr[], int left, int right){
+
+        while(left < right){
+            int temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
+
+            left++;
+            right--;
+
+         }
+
+        }
+
+    static void leftRoateByReverse(int arr[], int k){
+
+        if(arr.length <= 1){
+            return;
+        }
+
+        int n = arr.length;
+        
+        k = k % n;
+
+        if(k == 0){
+            return;
+        }
+
+
+        reverse(arr, 0, k-1);
+        reverse(arr,k, n-1);
+
+        reverse(arr, 0, n-1);
+    
+    }
+    
+
+
     public static void main(String[] args){
 
         int arr[] = new int[]{2,5,4,9,8,6,4};
@@ -130,11 +168,17 @@ public class ArrayDSA {
         // for(int i = 0; i < n; i++){
         //     System.out.print(arr1[i] + " ");
 
-        leftRotateByD(n, 5, arr2);
-        System.out.print("The array after left rotation by d is: ");
-        for(int i =0 ; i< n; i++){
-            System.out.print(arr2[i] + " ");
+        // leftRotateByD(n, 5, arr2);
+        // System.out.print("The array after left rotation by d is: ");
+        // for(int i =0 ; i< n; i++){
+        //     System.out.print(arr2[i] + " ");
 
+        // }
+
+        leftRoateByReverse(arr2, 3);
+        System.out.print("The array after left rotation by reverse is: ");
+        for(int i = 0; i < n; i++){
+            System.out.print(arr2[i] + " ");
         }
     }
 }
