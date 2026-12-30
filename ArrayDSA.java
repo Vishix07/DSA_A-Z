@@ -135,6 +135,28 @@ public class ArrayDSA {
         reverse(arr, 0, n-1);
     
     }
+
+    static void removeZero(int arr[], int n){
+
+        int j = -1;
+
+        for(int i = 0; i< n; i++){
+            if(arr[i] != 0){
+                j =i;
+                break;
+            }
+        }
+
+        for(int i = j+1; i < n; i++){
+
+            if( arr[i] != 0){
+                 int temp = arr[j];
+                arr[j] = arr[i];
+                arr[i] = temp;
+                j++;
+            }
+        }
+    }
     
 
 
@@ -146,7 +168,9 @@ public class ArrayDSA {
 
         int arr2[] = new int[]{1,2,3,4,5,6,7,8,9};
 
-        int n = arr2.length;
+        int arr3[] = new int[]{1,2,0,3,0,0,4,5,0,0,7,8,0,0,9};
+
+        int n = arr3.length;
 
         // int largest = largestElement(n, arr);
         // System.out.println("The largest element in the array is: " + largest);
@@ -175,10 +199,16 @@ public class ArrayDSA {
 
         // }
 
-        leftRoateByReverse(arr2, 3);
-        System.out.print("The array after left rotation by reverse is: ");
+        // leftRoateByReverse(arr2, 3);
+        // System.out.print("The array after left rotation by reverse is: ");
+        // for(int i = 0; i < n; i++){
+        //     System.out.print(arr2[i] + " ");
+        // }
+
+        removeZero(arr3, n);
+        System.out.print("The array after removing zeros is: ");
         for(int i = 0; i < n; i++){
-            System.out.print(arr2[i] + " ");
+            System.out.print(arr3[i] + " ");
         }
     }
 }
